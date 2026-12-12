@@ -961,6 +961,8 @@ window.switchLanguage = function(langKey) {
   }
 };
 
+window.setCompilerLanguage = window.switchLanguage;
+
 window.pythonMode = function() { window.switchLanguage('python'); };
 window.javaMode = function() { window.switchLanguage('java'); };
 window.cppMode = function() { window.switchLanguage('cpp'); };
@@ -1912,6 +1914,8 @@ class VoiceCommandEngine {
       "switch python": { category: "Compiler", name: "pythonMode()", fn: () => window.pythonMode() },
       "select python": { category: "Compiler", name: "pythonMode()", fn: () => window.pythonMode() },
       "change language to python": { category: "Compiler", name: "pythonMode()", fn: () => window.pythonMode() },
+      "change the language to python": { category: "Compiler", name: "pythonMode()", fn: () => window.pythonMode() },
+      "change to python": { category: "Compiler", name: "pythonMode()", fn: () => window.pythonMode() },
       "switch editor to python": { category: "Compiler", name: "pythonMode()", fn: () => window.pythonMode() },
       "python": { category: "Compiler", name: "pythonMode()", fn: () => window.pythonMode() },
 
@@ -1922,6 +1926,8 @@ class VoiceCommandEngine {
       "switch java": { category: "Compiler", name: "javaMode()", fn: () => window.javaMode() },
       "select java": { category: "Compiler", name: "javaMode()", fn: () => window.javaMode() },
       "change language to java": { category: "Compiler", name: "javaMode()", fn: () => window.javaMode() },
+      "change the language to java": { category: "Compiler", name: "javaMode()", fn: () => window.javaMode() },
+      "change to java": { category: "Compiler", name: "javaMode()", fn: () => window.javaMode() },
       "switch editor to java": { category: "Compiler", name: "javaMode()", fn: () => window.javaMode() },
       "java": { category: "Compiler", name: "javaMode()", fn: () => window.javaMode() },
 
@@ -1934,8 +1940,18 @@ class VoiceCommandEngine {
       "select c plus plus": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
       "select cpp": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
       "c plus plus": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "see plus plus": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "cpp": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "c++": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "c p p": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
       "cpp mode": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
       "cpp mod": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "change to cpp": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "change to c++": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "change to c plus plus": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "change language to cpp": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "change the language to cpp": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
+      "change the language to c plus plus": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
       "change language to c++": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
       "change editor to c++": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
       "switch language to c++": { category: "Compiler", name: "cppMode()", fn: () => window.cppMode() },
@@ -4399,8 +4415,8 @@ class VoiceCommandEngine {
       else if (type === 'clear_terminal') window.clearOutput();
       else if (type === 'new_file') window.newFile();
       else if (type === 'open_history') window.openFile();
-      else if (resultData.target_lang && typeof window.setCompilerLanguage === 'function') {
-        window.setCompilerLanguage(resultData.target_lang);
+      else if ((resultData.target_lang || resultData.language) && typeof window.setCompilerLanguage === 'function') {
+        window.setCompilerLanguage(resultData.target_lang || resultData.language);
       }
     } 
     // Presentation Navigation & Controls
